@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:padding="16dp"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/bg_vehicle">
+
+
+    <EditText
+        android:id="@+id/etVehicleName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:autofillHints="Honda Civic"
+        android:hint="Vehicle Name e.g.(&quot;Work F-150&quot;)"
+        android:minHeight="48dp" />
+
+    <EditText
+        android:id="@+id/etVehicleMake"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:autofillHints="Honda Civic"
+        android:hint="Vehicle Make"
+        android:minHeight="48dp" />
+
+    <EditText
+        android:id="@+id/etVehicleModel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:autofillHints="Honda Civic"
+        android:hint="Vehicle Model"
+        android:minHeight="48dp" />
+
+    <EditText
+        android:id="@+id/etVehicleYear"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:autofillHints="Honda Civic"
+        android:hint="Vehicle Year"
+        android:minHeight="48dp" />
+
+    <EditText
+        android:id="@+id/etVehicleTankSize"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:autofillHints="Honda Civic"
+        android:hint="Tank Size (Gallons)"
+        android:minHeight="48dp" />
+
+    <EditText
+        android:id="@+id/etVehicleFuelType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:autofillHints="Honda Civic"
+        android:hint="Fuel Type"
+        android:minHeight="48dp" />
+
+    <Button
+        android:id="@+id/btnSaveVehicle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Save" />
+</LinearLayout>

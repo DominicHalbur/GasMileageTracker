@@ -10,18 +10,25 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.GasMileageTracker">
+        android:theme="@style/Theme.AppCompat.Light">
+
+
         <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.GasMileageTracker">
+            android:name=".ui.MainActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".ui.vehicles.VehicleListActivity" />
+        <activity android:name=".ui.vehicles.AddVehicleActivity" />
+        <activity android:name=".ui.fillups.AddFillUpActivity" />
+        <activity android:name=".ui.fillups.LogActivity" />
+        <activity android:name=".ui.stats.StatsActivity" />
+        <activity android:name=".ui.vehicles.EditVehicleActivity" />
+
+
     </application>
 
 </manifest>
