@@ -1,4 +1,3 @@
-// data/model/FillUp.kt
 package com.example.gasmileagetracker.data.model
 
 import androidx.room.ColumnInfo

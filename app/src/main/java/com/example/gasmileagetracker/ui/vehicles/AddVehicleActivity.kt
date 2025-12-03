@@ -1,4 +1,3 @@
-// app/src/main/java/com/example/gasmileagetracker/ui/vehicles/AddVehicleActivity.kt
 package com.example.gasmileagetracker.ui.vehicles
 
 import android.os.Bundle
@@ -22,6 +21,7 @@ import com.example.gasmileagetracker.data.db.AppDb
 import com.example.gasmileagetracker.data.model.FillUp
 import com.example.gasmileagetracker.data.model.Vehicle
 import com.example.gasmileagetracker.prefs.VehiclePrefs
+import com.example.gasmileagetracker.ui.components.FuelTypeDropdown
 import com.example.gasmileagetracker.ui.theme.GasMileageComposeTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -32,7 +32,9 @@ class AddVehicleActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        db = Room.databaseBuilder(this, AppDb::class.java, "app.db").build()
+        db = Room.databaseBuilder(applicationContext, AppDb::class.java, "app.db")
+            .fallbackToDestructiveMigration()
+            .build()
 
         setContent {
             GasMileageComposeTheme {
@@ -195,6 +197,7 @@ fun AddVehicleScreen(
             )
 
 
+
             Divider(Modifier.padding(vertical = 4.dp))
 
             OutlinedTextField(
@@ -221,64 +224,58 @@ fun AddVehicleScreen(
     }
 }
 
-/**
- * Dropdown for common fuel types
- */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun FuelTypeDropdown(
-    selectedFuel: String,
-    onFuelSelected: (String) -> Unit
-) {
-    // List of common fuel options
-    val fuelOptions = listOf(
-        "Gasoline (Regular)",
-        "Gasoline (Mid-Grade)",
-        "Gasoline (Premium)",
-        "Diesel",
-        "Flex Fuel (E85)",
-        "Electric",
-        "Hybrid",
-        "Plug-in Hybrid",
-        "Compressed Natural Gas (CNG)",
-        "Propane (LPG)",
-        "Hydrogen"
-    )
 
-    var expanded by remember { mutableStateOf(false) }
-
-    ExposedDropdownMenuBox(
-        expanded = expanded,
-        onExpandedChange = { expanded = !expanded }
-    ) {
-        OutlinedTextField(
-            value = selectedFuel,
-            onValueChange = {},
-            readOnly = true,
-            label = { Text("Fuel Type") },
-            trailingIcon = {
-                ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
-            },
-            modifier = Modifier
-                .menuAnchor()
-                .fillMaxWidth()
-        )
-
-        ExposedDropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false }
-        ) {
-            fuelOptions.forEach { fuel ->
-                DropdownMenuItem(
-                    text = { Text(fuel) },
-                    onClick = {
-                        onFuelSelected(fuel)
-                        expanded = false
-                    }
-                )
-            }
-        }
-    }
-}
-
+//@OptIn(ExperimentalMaterial3Api::class)
+//@Composable
+//public fun FuelTypeDropdown(
+//    selectedFuel: String,
+//    onFuelSelected: (String) -> Unit
+//) {
+//    val fuelOptions = listOf(
+//        "Gasoline (Regular)",
+//        "Gasoline (Mid-Grade)",
+//        "Gasoline (Premium)",
+//        "Diesel",
+//        "Flex Fuel (E85)",
+//        "Electric",
+//        "Hybrid",
+//        "Plug-in Hybrid",
+//        "Compressed Natural Gas (CNG)",
+//        "Propane (LPG)",
+//        "Hydrogen"
+//    )
+//
+//    var expanded by remember { mutableStateOf(false) }
+//
+//    ExposedDropdownMenuBox(
+//        expanded = expanded,
+//        onExpandedChange = { expanded = !expanded }
+//    ) {
+//        OutlinedTextField(
+//            value = selectedFuel,
+//            onValueChange = {},
+//            readOnly = true,
+//            label = { Text("Fuel Type") },
+//            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+//            modifier = Modifier
+//                .menuAnchor()
+//                .fillMaxWidth()
+//        )
+//
+//        ExposedDropdownMenu(
+//            expanded = expanded,
+//            onDismissRequest = { expanded = false }
+//        ) {
+//            fuelOptions.forEach { fuel ->
+//                DropdownMenuItem(
+//                    text = { Text(fuel) },
+//                    onClick = {
+//                        onFuelSelected(fuel)
+//                        expanded = false
+//                    }
+//                )
+//            }
+//        }
+//    }
+//}
 

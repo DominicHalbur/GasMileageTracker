@@ -1,6 +1,6 @@
-// app/src/main/java/com/example/gasmileagetracker/ui/fillups/AddFillUpActivity.kt
 package com.example.gasmileagetracker.ui.fillups
 
+import android.media.MediaPlayer
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -35,6 +35,7 @@ import com.example.gasmileagetracker.data.db.AppDb
 import com.example.gasmileagetracker.data.model.FillUp
 import com.example.gasmileagetracker.data.model.Vehicle
 import com.example.gasmileagetracker.prefs.VehiclePrefs
+import com.example.gasmileagetracker.R // Correct import
 import com.example.gasmileagetracker.ui.theme.GasMileageComposeTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.firstOrNull
@@ -43,10 +44,13 @@ import kotlinx.coroutines.withContext
 
 class AddFillUpActivity : ComponentActivity() {
     private lateinit var db: AppDb
+    private var mp: MediaPlayer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        db = Room.databaseBuilder(this, AppDb::class.java, "app.db").build()
+        db = Room.databaseBuilder(applicationContext, AppDb::class.java, "app.db")
+            .fallbackToDestructiveMigration()
+            .build()
 
         setContent {
             GasMileageComposeTheme {
@@ -90,12 +94,27 @@ class AddFillUpActivity : ComponentActivity() {
                             )
                             withContext(Dispatchers.Main) { finish() }
                         }
+                        playSound()
                     },
                     onBack = { finish() }
                 )
             }
         }
     }
+
+    private fun playSound() {
+        if (mp == null) {
+            mp = MediaPlayer.create(this, R.raw.roar)
+        }
+        mp?.start()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        mp?.release()
+        mp = null
+    }
+
 }
 
 private data class AddFillUpData(

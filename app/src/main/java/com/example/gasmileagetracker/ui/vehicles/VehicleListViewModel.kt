@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 
-class VehicleListViewModel(private val dao: VehicleDao) : ViewModel() {
+public class VehicleListViewModel(private val dao: VehicleDao) : ViewModel() {
     val vehicles: StateFlow<List<Vehicle>> =
         dao.observeAll()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())

@@ -51,6 +51,7 @@ dependencies {
     // Room
     implementation("androidx.room:room-runtime:2.6.1")
     implementation("androidx.room:room-ktx:2.6.1")
+    implementation(libs.androidx.material3.adaptive.navigation.suite)
     kapt("androidx.room:room-compiler:2.6.1")
 
     // DataStore
@@ -70,6 +71,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended:1.7.8") // or whatever version matches your Compose BOM
     implementation("androidx.compose.foundation:foundation:<latest-version>")
 
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
 
 
     // Tests

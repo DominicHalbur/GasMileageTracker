@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical" android:padding="12dp"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="@drawable/bg_log">
+    android:background="@drawable/log_background">
 
 
     <Spinner android:id="@+id/spVehicle" android:layout_width="match_parent" android:layout_height="wrap_content" />

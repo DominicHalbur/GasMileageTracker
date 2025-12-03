@@ -32,7 +32,10 @@ class LogActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_log)
-        db = Room.databaseBuilder(this, AppDb::class.java, "app.db").build()
+//        db = Room.databaseBuilder(this, AppDb::class.java, "app.db").build()
+        db = Room.databaseBuilder(applicationContext, AppDb::class.java, "app.db")
+            .fallbackToDestructiveMigration()
+            .build()
 
 
         list = findViewById(R.id.recycler)

@@ -10,8 +10,8 @@ import com.example.gasmileagetracker.data.model.Vehicle
 
 @Database(
     entities = [Vehicle::class, FillUp::class],
-    version = 1,
-    exportSchema = true
+    version = 3,
+    exportSchema = false
 )
 abstract class AppDb : RoomDatabase() {
     abstract fun vehicleDao(): VehicleDao

@@ -7,9 +7,6 @@ import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-/**
- * Stores and retrieves the currently selected vehicle ID using Jetpack DataStore.
- */
 object VehiclePrefs {
 
     // ✅ Define the DataStore extension property properly on Context
@@ -18,9 +15,9 @@ object VehiclePrefs {
     private val KEY_CURRENT_VEHICLE = longPreferencesKey("current_vehicle_id")
 
     /** Save the ID of the currently selected vehicle. */
-    suspend fun setCurrent(context: Context, id: Long) {
+    suspend fun setCurrent(context: Context, id: Long?) {
         context.dataStore.edit { prefs ->
-            prefs[KEY_CURRENT_VEHICLE] = id
+            prefs[KEY_CURRENT_VEHICLE] = id as Long
         }
     }
 

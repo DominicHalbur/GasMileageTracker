@@ -1,24 +1,37 @@
 package com.example.gasmileagetracker.data.model
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-/**
- * Represents a single vehicle tracked by the app.
- */
 @Entity(
     tableName = "vehicles",
     indices = [Index(value = ["name"], unique = true)]
 )
 data class Vehicle(
     @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "id")
     val id: Long = 0L,
 
-    val name: String,                 // e.g. "Civic", "F-150 (Work)"
+    @ColumnInfo(name = "name")
+    val name: String,
+
+    @ColumnInfo(name = "make")
     val make: String? = null,
+
+    @ColumnInfo(name = "model")
     val model: String? = null,
+
+    @ColumnInfo(name = "year")
     val year: Int? = null,
-    val tankSizeGallons: Double? = null,   // optional (helps validation)
-    val fuelType: String? = null           // e.g. "Regular", "Diesel"
+
+    @ColumnInfo(name = "tank_size_gallons")
+    val tankSizeGallons: Double? = null,
+
+    @ColumnInfo(name = "fuel_type")
+    val fuelType: String? = null,
+
+    @ColumnInfo(name = "photo_uri")
+    val photoUri: String? = null
 )
